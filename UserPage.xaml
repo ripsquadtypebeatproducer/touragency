@@ -1,0 +1,56 @@
+﻿<Page x:Class="TourAgency.UserPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Личный кабинет">
+    <Grid>
+        <TabControl>
+            <TabItem Header="Туры">
+                <Grid>
+                    <DataGrid x:Name="ToursGrid" AutoGenerateColumns="False" IsReadOnly="True" Margin="10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Название" Binding="{Binding TourName}" Width="150"/>
+                            <DataGridTextColumn Header="Страна" Binding="{Binding CountryName}" Width="100"/>
+                            <DataGridTextColumn Header="Тип" Binding="{Binding TypeName}" Width="100"/>
+                            <DataGridTextColumn Header="Дней" Binding="{Binding DurationDays}" Width="60"/>
+                            <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat=N2}" Width="80"/>
+                            <DataGridTextColumn Header="Места" Binding="{Binding CurrentPeople}" Width="60"/>
+                            <DataGridTextColumn Header="Макс" Binding="{Binding MaxPeople}" Width="60"/>
+                            <DataGridTemplateColumn Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="Забронировать" Click="BookTour_Click"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Мои бронирования">
+                <Grid>
+                    <DataGrid x:Name="BookingsGrid" AutoGenerateColumns="False" IsReadOnly="True" Margin="10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Тур" Binding="{Binding TourName}" Width="150"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding BookingDate, StringFormat=d}" Width="100"/>
+                            <DataGridTextColumn Header="Кол-во" Binding="{Binding PeopleCount}" Width="60"/>
+                            <DataGridTextColumn Header="Сумма" Binding="{Binding TotalPrice, StringFormat=N2}" Width="80"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Профиль">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="300">
+                    <TextBlock Text="Информация о профиле" FontSize="20" Margin="0,0,0,20"/>
+                    <TextBlock Text="{Binding FullName, StringFormat='ФИО: {0}'}"/>
+                    <TextBlock Text="{Binding Email, StringFormat='Email: {0}'}" Margin="0,5,0,0"/>
+                    <TextBlock Text="{Binding Phone, StringFormat='Телефон: {0}'}" Margin="0,5,0,0"/>
+                    <TextBlock Text="{Binding RoleName, StringFormat='Роль: {0}'}" Margin="0,5,0,0"/>
+                    <Button Content="Выйти" Click="LogoutButton_Click" Margin="0,20,0,0" Width="100"/>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Page>
